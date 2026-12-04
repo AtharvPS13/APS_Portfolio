@@ -1,19 +1,145 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5e9"><meta name="description" content="Walk through Atharv Sonje’s computing lab. Explore his engineering projects, competitive programming achievements, and work at IIIT Jabalpur."><link rel="icon" href="art/logo.png"><link rel="stylesheet" href="/src/style.css"><title>Atharv Sonje · Computing Lab</title></head>
-<body><a class="skip" href="quick/">Skip to Quick View</a>
-<header class="site-header"><div class="container topbar"><a class="brand" href="./"><img src="art/logo.png" alt="">Atharv Sonje</a><nav aria-label="Portfolio view"><a href="./" aria-current="page">Overworld</a><a href="quick/">Quick View</a></nav><a class="resume" href="Atharv_Sonje.pdf">Résumé</a></div></header>
-<main class="container" id="home">
-<div class="intro"><div><h1>Computing Lab<span aria-hidden="true">.</span></h1><p>Explore my work in systems, developer tools, and competitive programming.</p></div><div class="affiliation"><strong>Atharv Sonje</strong><small>Computer Science · IIIT Jabalpur</small></div></div>
-<div class="console-layout">
-<section class="console" aria-label="Playable campus"><div class="console-bar"><div class="location"><span class="map-icon" aria-hidden="true">▦</span><h2 id="location">Campus courtyard</h2></div><div class="tools"><button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="menu">Menu</button></div></div>
-<div class="screen"><canvas id="world" width="448" height="256" tabindex="0" aria-label="Campus courtyard. Walk with the arrows or WASD. Press E to inspect or M for the menu." aria-describedby="directions">Use Quick View to explore the portfolio.</canvas></div>
-<div class="context"><div><b id="nearby">Campus map</b><span id="hint">Loading the courtyard…</span></div><button type="button" class="inspect" id="inspect">Interact <kbd>E</kbd></button></div>
-<div class="controls"><div class="keyboard" id="directions"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>M</kbd> Menu</span></div>
-<div class="touch"><div class="dpad" aria-label="Movement"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><span>Tap or hold to move</span></div></div>
-</section>
-<aside class="guide"><div class="guide-head"><span aria-hidden="true" class="book-icon"></span><h2>Field guide</h2></div><nav class="directory" aria-label="Campus destinations"><!--directory--></nav><a class="guide-footer" href="quick/">Read the full portfolio <span aria-hidden="true">›</span></a></aside></div>
-<section class="featured" id="projects"><div class="section-title"><h2>Selected projects</h2><a href="quick/#projects">All project details</a></div><div class="project-grid"><!--projects--></div></section>
-</main><footer class="container footer"><span>Atharv Sonje</span><div><a href="https://github.com/AtharvPS13">GitHub</a><a href="https://www.linkedin.com/in/atharv-sonje/">LinkedIn</a><a href="mailto:sonjeatharv1308@gmail.com">Email</a></div></footer>
-<dialog id="panel" aria-labelledby="panel-title"><div class="panel-header"><h2 id="panel-title"></h2><button data-close aria-label="Close panel">×</button></div><div id="panel-body"></div><div class="panel-footer"><a href="quick/">Quick View</a><button data-close>Return to campus</button></div></dialog><!--entries-->
-<noscript><p class="container">The campus uses JavaScript. <a href="quick/">Read the complete portfolio.</a></p></noscript>
-<script type="module" src="/src/main.ts"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f5e9" />
+    <meta
+      name="description"
+      content="Walk through Atharv Sonje’s computing lab. Explore his engineering projects, competitive programming achievements, and work at IIIT Jabalpur."
+    />
+    <link rel="icon" href="art/logo.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Atharv Sonje · Computing Lab</title>
+  </head>
+  <body>
+    <a class="skip" href="quick/">Skip to Quick View</a>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="./"
+          ><img src="art/logo.png" alt="" />Atharv Sonje</a
+        >
+        <nav aria-label="Portfolio view">
+          <a href="./" aria-current="page">Overworld</a
+          ><a href="quick/">Quick View</a>
+        </nav>
+        <a class="resume" href="Atharv_Sonje.pdf">Résumé</a>
+      </div>
+    </header>
+    <main class="container" id="home">
+      <div class="intro">
+        <div>
+          <h1>Computing Lab<span aria-hidden="true">.</span></h1>
+          <p>
+            Explore my work in systems, developer tools, and competitive
+            programming.
+          </p>
+        </div>
+        <div class="affiliation">
+          <strong>Atharv Sonje</strong
+          ><small>Computer Science · IIIT Jabalpur</small>
+        </div>
+      </div>
+      <div class="console-layout">
+        <section class="console" aria-label="Playable campus">
+          <div class="console-bar">
+            <div class="location">
+              <span class="map-icon" aria-hidden="true">▦</span>
+              <h2 id="location">Campus courtyard</h2>
+            </div>
+            <div class="tools">
+              <button type="button" id="sound" aria-pressed="false">
+                Sound off</button
+              ><button type="button" id="menu">Menu</button>
+            </div>
+          </div>
+          <div class="screen">
+            <canvas
+              id="world"
+              width="448"
+              height="256"
+              tabindex="0"
+              aria-label="Campus courtyard. Walk with the arrows or WASD. Press E to inspect or M for the menu."
+              aria-describedby="directions"
+              >Use Quick View to explore the portfolio.</canvas
+            >
+          </div>
+          <div class="context">
+            <div>
+              <b id="nearby">Campus map</b
+              ><span id="hint">Loading the courtyard…</span>
+            </div>
+            <button type="button" class="inspect" id="inspect">
+              Interact <kbd>E</kbd>
+            </button>
+          </div>
+          <div class="controls">
+            <div class="keyboard" id="directions">
+              <button type="button" id="focus-map">Focus map</button>
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+              ><span><kbd>E</kbd> Interact</span><span><kbd>M</kbd> Menu</span>
+            </div>
+            <div class="touch">
+              <div class="dpad" aria-label="Movement">
+                <button data-dir="up" aria-label="Move up">▲</button
+                ><button data-dir="left" aria-label="Move left">◀</button
+                ><button data-dir="down" aria-label="Move down">▼</button
+                ><button data-dir="right" aria-label="Move right">▶</button>
+              </div>
+              <span>Tap or hold to move</span>
+            </div>
+          </div>
+        </section>
+        <aside class="guide">
+          <div class="guide-head">
+            <span aria-hidden="true" class="book-icon"></span>
+            <h2>Field guide</h2>
+          </div>
+          <nav class="directory" aria-label="Campus destinations">
+            <!--directory-->
+          </nav>
+          <a class="guide-footer" href="quick/"
+            >Read the full portfolio <span aria-hidden="true">›</span></a
+          >
+        </aside>
+      </div>
+      <section class="featured" id="projects">
+        <div class="section-title">
+          <h2>Selected projects</h2>
+          <a href="quick/#projects">All project details</a>
+        </div>
+        <div class="project-grid"><!--projects--></div>
+      </section>
+    </main>
+    <footer class="container footer">
+      <span>Atharv Sonje</span>
+      <div>
+        <a href="https://github.com/AtharvPS13">GitHub</a
+        ><a href="https://www.linkedin.com/in/atharv-sonje/">LinkedIn</a
+        ><a href="mailto:sonjeatharv1308@gmail.com">Email</a>
+      </div>
+    </footer>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-header">
+        <h2 id="panel-title"></h2>
+        <button data-close aria-label="Close panel">×</button>
+      </div>
+      <div id="panel-body"></div>
+      <div class="panel-footer">
+        <a href="quick/">Quick View</a
+        ><button data-close>Return to campus</button>
+      </div>
+    </dialog>
+    <!--entries-->
+    <noscript
+      ><p class="container">
+        The campus uses JavaScript.
+        <a href="quick/">Read the complete portfolio.</a>
+      </p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

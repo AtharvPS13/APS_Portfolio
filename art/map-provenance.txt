@@ -1,0 +1,14 @@
+Computing Lab — maps and character artwork
+
+The courtyard, systems laboratory, player walk cycles, and lab guide were designed and drawn for this project. The deterministic source is art/draw.py. The architectural lettering, tile textures, foliage, instruments, buildings, and sprite patterns are original. These images use no external spritesheets, font files, tiles, samples, game maps, or source artwork.
+
+Regenerate with Python 3 and Pillow using "python art/draw.py". The generated PNGs are shipped with the playable project, so regeneration is optional.
+
+Native asset geometry
+  public/art/courtyard.png   512 × 320, 32 × 20 map cells
+  public/art/lab.png         320 × 224, 20 × 14 map cells
+  public/art/actors.png       48 × 96, 3 columns × 4 rows
+  public/art/guide.png        16 × 24
+Actor rows face down, left, right, and up. Columns show idle, first step, and second step. All coordinates use a 16-pixel cell. Align a character frame to the lower center of its current tile. Pixel-doubled presentation uses nearest-neighbour sampling.
+
+The export_maps.py build helper derives tiled map art from the two native-resolution scene paintings.
