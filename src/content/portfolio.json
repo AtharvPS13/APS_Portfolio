@@ -1,0 +1,15 @@
+{
+  "name":"Atharv Sonje","role":"Computer science student at IIIT Jabalpur",
+  "intro":"I build network tools, code review systems, and software for competitive programmers.",
+  "about":"I study computer science at IIIT Jabalpur. At BitByte, I run contests and workshops and have helped over 20 juniors get started with competitive programming. I also helped organise HackByte 4.0, an MLH hackathon.",
+  "education":"B.Tech in Computer Science · 2024–2028 · CGPA 9.2/10",
+  "github":"https://github.com/AtharvPS13","linkedin":"https://www.linkedin.com/in/atharv-sonje/","email":"sonjeatharv1308@gmail.com",
+  "projects":[
+    {"id":"prism","name":"Prism","icon":"prism","field":"Systems","summary":"A passive network monitor that estimates round-trip latency and flags bufferbloat.","decision":"A C++ capture loop tracks TCP state. A lock-free ring buffer stores events while a separate HTTP server feeds a live dashboard.","result":"200,000 events in a 6 MB buffer, tested with 10,000 concurrent reads and writes.","stack":["C++17","libpcap","POSIX sockets","React"],"url":"https://github.com/AtharvPS13/Prism"},
+    {"id":"reviewpilot","name":"ReviewPilot","icon":"review","field":"Developer tools","summary":"A GitHub Action that reviews pull requests against a repository’s own guidelines.","decision":"Tree-sitter extracts changed functions. A retrieval API finds relevant guidelines and earlier decisions before inline feedback is posted with citations.","result":"249 tests across the review pipeline, including verification, repair, and failure paths.","stack":["Python","Tree-sitter","pgvector","GitHub Actions"],"url":"https://github.com/AtharvPS13/ReviewPilot"},
+    {"id":"cf-recommender","name":"CF Problem Recommender","icon":"cf","field":"Machine learning","summary":"Personalised practice recommendations from a contestant’s Codeforces history.","decision":"FastAPI collects submissions and ratings. A Random Forest ranks unsolved problems by topic performance and rating features.","result":"A React dashboard pairs recommended problems with submission-accuracy charts.","stack":["Python","FastAPI","React","Recharts"],"url":"https://github.com/AtharvPS13/CF-Problem_Recommender"}
+  ],
+  "rankings":[{"name":"Codeforces","rank":"Specialist","rating":"1,477"},{"name":"LeetCode","rank":"Knight","rating":"2,033"},{"name":"CodeChef","rank":"3-star","rating":"1,704"},{"name":"AtCoder","rank":"Green","rating":"1,139"}],
+  "honours":[{"title":"1,600+ problems solved","text":"Across competitive programming platforms."},{"title":"5th place · CodeRumble 3.0","text":"ICPC-style team contest hosted by IIIT Jabalpur."}],
+  "skills":[{"name":"Systems & networking","tools":"C++, TCP, POSIX sockets, multithreading","project":"prism"},{"name":"Developer tooling & AI","tools":"Python, Docker, Tree-sitter, vector search","project":"reviewpilot"},{"name":"Applied ML & web","tools":"FastAPI, Random Forest modelling, React, TypeScript","project":"cf-recommender"}]
+}
