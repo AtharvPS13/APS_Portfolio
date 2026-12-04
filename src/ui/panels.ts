@@ -1,4 +1,5 @@
 export class Panels {
+  onBack:()=>void=()=>this.close();
   private timer=0;
   private complete:(()=>void)|null=null;
   private restore:HTMLElement|null=null;
@@ -6,8 +7,8 @@ export class Panels {
   readonly body=document.querySelector<HTMLElement>('#panel-body')!;
   readonly title=document.querySelector<HTMLElement>('#panel-title')!;
   constructor(private onClose:()=>void) {
-    this.dialog.querySelector('[data-close]')!.addEventListener('click',()=>this.close());
-    this.dialog.addEventListener('cancel',event=>{event.preventDefault();this.close();});
+    this.dialog.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>this.close()));
+    this.dialog.addEventListener('cancel',event=>{event.preventDefault();this.onBack();});
     this.dialog.addEventListener('close',()=>{this.cancelText();this.onClose();this.restore?.focus({preventScroll:true});});
   }
   show(title:string) {

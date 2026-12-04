@@ -15,7 +15,7 @@ export async function loadMap(id:MapId):Promise<Scene> {
   const response=await fetch(asset('maps/'+id+'.tmj'));
   if(!response.ok)throw Error('Map unavailable');
   const data:TiledMap=await response.json();
-  const atlas=await picture('draft/'+id+'-tiles.png');
+  const atlas=await picture(data.tilesets[0].image.replace('../',''));
   const ground=document.createElement('canvas');
   ground.width=data.width*16;ground.height=data.height*16;
   const g=ground.getContext('2d')!;
