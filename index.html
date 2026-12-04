@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f5e9" />
+    <meta
+      name="description"
+      content="Walk through Atharv Sonje’s computing lab. Explore his engineering projects, competitive programming achievements, and work at IIIT Jabalpur."
+    />
+    <link rel="icon" href="art/logo.png" />
+    <title>Atharv Sonje · Computing Lab</title>
+    <script type="module" crossorigin src="./assets/world-CahPqaM4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-qie_8ghC.css">
+  </head>
+  <body>
+    <a class="skip" href="quick/">Skip to Quick View</a>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="./"
+          ><img src="art/logo.png" alt="" />Atharv Sonje</a
+        >
+        <nav aria-label="Portfolio view">
+          <a href="./" aria-current="page">Overworld</a
+          ><a href="quick/">Quick View</a>
+        </nav>
+        <a class="resume" href="Atharv_Sonje.pdf">Résumé</a>
+      </div>
+    </header>
+    <main class="container" id="home">
+      <div class="intro">
+        <div>
+          <h1>Computing Lab<span aria-hidden="true">.</span></h1>
+          <p>
+            Explore my work in systems, developer tools, and competitive
+            programming.
+          </p>
+        </div>
+        <div class="affiliation">
+          <strong>Atharv Sonje</strong
+          ><small>Computer Science · IIIT Jabalpur</small>
+        </div>
+      </div>
+      <div class="console-layout">
+        <section class="console" aria-label="Playable campus">
+          <div class="console-bar">
+            <div class="location">
+              <span class="map-icon" aria-hidden="true">▦</span>
+              <h2 id="location">Campus courtyard</h2>
+            </div>
+            <div class="tools">
+              <button type="button" id="sound" aria-pressed="false">
+                Sound off</button
+              ><button type="button" id="menu">Menu</button>
+            </div>
+          </div>
+          <div class="screen">
+            <canvas
+              id="world"
+              width="448"
+              height="256"
+              tabindex="0"
+              aria-label="Campus courtyard. Walk with the arrows or WASD. Press E to inspect or M for the menu."
+              aria-describedby="directions"
+              >Use Quick View to explore the portfolio.</canvas
+            >
+          </div>
+          <div class="context">
+            <div>
+              <b id="nearby">Campus map</b
+              ><span id="hint">Loading the courtyard…</span>
+            </div>
+            <button type="button" class="inspect" id="inspect">
+              Interact <kbd>E</kbd>
+            </button>
+          </div>
+          <div class="controls">
+            <div class="keyboard" id="directions">
+              <button type="button" id="focus-map">Focus map</button>
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+              ><span><kbd>E</kbd> Interact</span><span><kbd>M</kbd> Menu</span>
+            </div>
+            <div class="touch">
+              <div class="dpad" aria-label="Movement">
+                <button data-dir="up" aria-label="Move up">▲</button
+                ><button data-dir="left" aria-label="Move left">◀</button
+                ><button data-dir="down" aria-label="Move down">▼</button
+                ><button data-dir="right" aria-label="Move right">▶</button>
+              </div>
+              <span>Tap or hold to move</span>
+            </div>
+          </div>
+        </section>
+        <aside class="guide">
+          <div class="guide-head">
+            <span aria-hidden="true" class="book-icon"></span>
+            <h2>Field guide</h2>
+          </div>
+          <nav class="directory" aria-label="Campus destinations">
+            <a class="directory-row" href="quick/#profile" data-screen="profile"><span class="portrait-icon" aria-hidden="true">AS</span><span><strong>Profile card</strong><small>About Atharv</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#projects" data-screen="projects"><img class="icon" alt="" src="art/prism.png" width="24" height="24"><span><strong>Project lab</strong><small>Three engineering projects</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#skills" data-screen="skills"><img class="icon" alt="" src="art/review.png" width="24" height="24"><span><strong>Workbench</strong><small>Skills and tools</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#competitive-programming" data-screen="contests"><img class="icon" alt="" src="art/badge0.png" width="24" height="24"><span><strong>Contest hall</strong><small>Competitive programming</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#honours" data-screen="honours"><img class="icon" alt="" src="art/badge2.png" width="24" height="24"><span><strong>Honours board</strong><small>Results and milestones</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#contact" data-screen="contact"><img class="icon" alt="" src="art/logo.png" width="24" height="24"><span><strong>Contact terminal</strong><small>Email and links</small></span><i class="chev" aria-hidden="true"></i></a>
+          </nav>
+          <a class="guide-footer" href="quick/"
+            >Read the full portfolio <span aria-hidden="true">›</span></a
+          >
+        </aside>
+      </div>
+      <section class="featured" id="projects">
+        <div class="section-title">
+          <h2>Selected projects</h2>
+          <a href="quick/#projects">All project details</a>
+        </div>
+        <div class="project-grid"><article class="project-card"><div class="card-top"><img class="icon" alt="" src="art/prism.png" width="24" height="24"><span>Systems</span></div><h3><a data-screen="prism" href="quick/#prism">Prism</a></h3><p>A passive network monitor that estimates round-trip latency and flags bufferbloat.</p><a class="code-link" href="https://github.com/AtharvPS13/Prism">GitHub repository</a></article><article class="project-card"><div class="card-top"><img class="icon" alt="" src="art/review.png" width="24" height="24"><span>Developer tools</span></div><h3><a data-screen="reviewpilot" href="quick/#reviewpilot">ReviewPilot</a></h3><p>A GitHub Action that reviews pull requests against a repository’s own guidelines.</p><a class="code-link" href="https://github.com/AtharvPS13/ReviewPilot">GitHub repository</a></article><article class="project-card"><div class="card-top"><img class="icon" alt="" src="art/cf.png" width="24" height="24"><span>Machine learning</span></div><h3><a data-screen="cf-recommender" href="quick/#cf-recommender">CF Problem Recommender</a></h3><p>Personalised practice recommendations from a contestant’s Codeforces history.</p><a class="code-link" href="https://github.com/AtharvPS13/CF-Problem_Recommender">GitHub repository</a></article></div>
+      </section>
+    </main>
+    <footer class="container footer">
+      <span>Atharv Sonje</span>
+      <div>
+        <a href="https://github.com/AtharvPS13">GitHub</a
+        ><a href="https://www.linkedin.com/in/atharv-sonje/">LinkedIn</a
+        ><a href="mailto:sonjeatharv1308@gmail.com">Email</a>
+      </div>
+    </footer>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="panel-header">
+        <h2 id="panel-title"></h2>
+        <button data-close aria-label="Close panel">×</button>
+      </div>
+      <div id="panel-body"></div>
+      <div class="panel-footer">
+        <a href="quick/">Quick View</a
+        ><button data-close>Return to campus</button>
+      </div>
+    </dialog>
+    <template id="entry-menu" data-title="Campus menu"><a class="directory-row" href="quick/#profile" data-screen="profile"><span class="portrait-icon" aria-hidden="true">AS</span><span><strong>Profile card</strong><small>About Atharv</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#projects" data-screen="projects"><img class="icon" alt="" src="art/prism.png" width="24" height="24"><span><strong>Project lab</strong><small>Three engineering projects</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#skills" data-screen="skills"><img class="icon" alt="" src="art/review.png" width="24" height="24"><span><strong>Workbench</strong><small>Skills and tools</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#competitive-programming" data-screen="contests"><img class="icon" alt="" src="art/badge0.png" width="24" height="24"><span><strong>Contest hall</strong><small>Competitive programming</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#honours" data-screen="honours"><img class="icon" alt="" src="art/badge2.png" width="24" height="24"><span><strong>Honours board</strong><small>Results and milestones</small></span><i class="chev" aria-hidden="true"></i></a><a class="directory-row" href="quick/#contact" data-screen="contact"><img class="icon" alt="" src="art/logo.png" width="24" height="24"><span><strong>Contact terminal</strong><small>Email and links</small></span><i class="chev" aria-hidden="true"></i></a></template><template id="entry-profile" data-title="Profile card"><p class="lead">Atharv Sonje</p><p>Computer science student at IIIT Jabalpur</p><p>I study computer science at IIIT Jabalpur. At BitByte, I run contests and workshops and have helped over 20 juniors get started with competitive programming. I also helped organise HackByte 4.0, an MLH hackathon.</p><p class="fact">B.Tech in Computer Science · 2024–2028 · CGPA 9.2/10</p><a class="solid" href="Atharv_Sonje.pdf">View résumé</a></template><template id="entry-projects" data-title="Project lab"><a class="directory-row" data-screen="prism" href="quick/#prism"><img class="icon" alt="" src="art/prism.png" width="24" height="24"><span><strong>Prism</strong><small>Systems</small></span></a><a class="directory-row" data-screen="reviewpilot" href="quick/#reviewpilot"><img class="icon" alt="" src="art/review.png" width="24" height="24"><span><strong>ReviewPilot</strong><small>Developer tools</small></span></a><a class="directory-row" data-screen="cf-recommender" href="quick/#cf-recommender"><img class="icon" alt="" src="art/cf.png" width="24" height="24"><span><strong>CF Problem Recommender</strong><small>Machine learning</small></span></a></template><template id="entry-skills" data-title="Workbench"><div class="record"><h3>Systems & networking</h3><p>C++, TCP, POSIX sockets, multithreading</p><a data-screen="prism" href="quick/#prism">Prism</a></div><div class="record"><h3>Developer tooling & AI</h3><p>Python, Docker, Tree-sitter, vector search</p><a data-screen="reviewpilot" href="quick/#reviewpilot">ReviewPilot</a></div><div class="record"><h3>Applied ML & web</h3><p>FastAPI, Random Forest modelling, React, TypeScript</p><a data-screen="cf-recommender" href="quick/#cf-recommender">CF Problem Recommender</a></div></template><template id="entry-contests" data-title="Contest hall"><p class="lead">1,600+ problems solved</p><p>Ratings from my résumé.</p><div id="pin-preview" aria-live="polite"></div><div class="ranks"><button class="rank" data-pin="0" aria-pressed="true"><img class="icon" alt="" src="art/badge0.png" width="24" height="24"><span><strong>Codeforces</strong><small>Specialist</small></span><b>1,477</b></button><button class="rank" data-pin="1" aria-pressed="false"><img class="icon" alt="" src="art/badge1.png" width="24" height="24"><span><strong>LeetCode</strong><small>Knight</small></span><b>2,033</b></button><button class="rank" data-pin="2" aria-pressed="false"><img class="icon" alt="" src="art/badge2.png" width="24" height="24"><span><strong>CodeChef</strong><small>3-star</small></span><b>1,704</b></button><button class="rank" data-pin="3" aria-pressed="false"><img class="icon" alt="" src="art/badge3.png" width="24" height="24"><span><strong>AtCoder</strong><small>Green</small></span><b>1,139</b></button></div></template><template id="entry-honours" data-title="Honours board"><div class="record"><h3>1,600+ problems solved</h3><p>Across competitive programming platforms.</p></div><div class="record"><h3>5th place · CodeRumble 3.0</h3><p>ICPC-style team contest hosted by IIIT Jabalpur.</p></div></template><template id="entry-contact" data-title="Contact terminal"><p>For project discussions and opportunities, email me or find me on GitHub and LinkedIn.</p><div class="links"><a href="mailto:sonjeatharv1308@gmail.com">sonjeatharv1308@gmail.com</a><a href="https://github.com/AtharvPS13">GitHub</a><a href="https://www.linkedin.com/in/atharv-sonje/">LinkedIn</a></div></template><template id="entry-prism" data-title="Prism"><p class="lead">A passive network monitor that estimates round-trip latency and flags bufferbloat.</p><h3>How it works</h3><p>A C++ capture loop tracks TCP state. A lock-free ring buffer stores events while a separate HTTP server feeds a live dashboard.</p><h3>Result</h3><p>200,000 events in a 6 MB buffer, tested with 10,000 concurrent reads and writes.</p><ul class="tags"><li>C++17</li><li>libpcap</li><li>POSIX sockets</li><li>React</li></ul><a class="solid" href="https://github.com/AtharvPS13/Prism">View repository</a></template><template id="entry-reviewpilot" data-title="ReviewPilot"><p class="lead">A GitHub Action that reviews pull requests against a repository’s own guidelines.</p><h3>How it works</h3><p>Tree-sitter extracts changed functions. A retrieval API finds relevant guidelines and earlier decisions before inline feedback is posted with citations.</p><h3>Result</h3><p>249 tests across the review pipeline, including verification, repair, and failure paths.</p><ul class="tags"><li>Python</li><li>Tree-sitter</li><li>pgvector</li><li>GitHub Actions</li></ul><a class="solid" href="https://github.com/AtharvPS13/ReviewPilot">View repository</a></template><template id="entry-cf-recommender" data-title="CF Problem Recommender"><p class="lead">Personalised practice recommendations from a contestant’s Codeforces history.</p><h3>How it works</h3><p>FastAPI collects submissions and ratings. A Random Forest ranks unsolved problems by topic performance and rating features.</p><h3>Result</h3><p>A React dashboard pairs recommended problems with submission-accuracy charts.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>Recharts</li></ul><a class="solid" href="https://github.com/AtharvPS13/CF-Problem_Recommender">View repository</a></template>
+    <noscript
+      ><p class="container">
+        The campus uses JavaScript.
+        <a href="quick/">Read the complete portfolio.</a>
+      </p></noscript
+    >
+  </body>
+</html>
