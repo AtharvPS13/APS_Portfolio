@@ -38,7 +38,9 @@ The analyser beside the arrival point opens Prism. The west workbench covers ski
 
 ## GitHub Pages
 
-Upload the project with the included `.github/workflows/pages.yml` on the main branch. In the repository settings, select **Pages → Build and deployment → GitHub Actions**. Run the **Publish campus to GitHub Pages** workflow or push to main. It runs tests, builds the site, and publishes `dist/`. Relative asset paths support user sites and project repositories. The scannable portfolio lives at `quick/`.
+The live repository publishes from the root of the `gh-pages` branch. The **Publish campus to GitHub Pages** workflow tests and builds on each push to `main`, prepares both Windows downloads, updates the publishing branch, and requests a Pages build. Relative paths support project repositories. The scannable portfolio is at `quick/`, and both downloadable editions are at `downloads/`.
+
+For a new repository, transfer the six Git tags as well as the source and built branches. Select **Settings → Pages → Deploy from a branch → gh-pages → /(root)**. To rebuild the Windows downloads locally from a Git checkout containing the phase tags, run `python scripts/package_downloads.py` after `npm run build`.
 
 ## Checkpoints
 
