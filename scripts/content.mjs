@@ -1,124 +1,138 @@
 import { readFileSync } from "node:fs";
+
 export const data = JSON.parse(
   readFileSync(
     new URL("../src/content/portfolio.json", import.meta.url),
     "utf8",
   ),
 );
-const { projects, rankings, honours, skills } = data;
 export const sections = [
-  ["profile", "Profile card", "About Atharv", "profile"],
-  ["projects", "Project lab", "Three engineering projects", "prism"],
-  ["skills", "Workbench", "Skills and tools", "review"],
-  ["contests", "Contest hall", "Competitive programming", "badge0"],
-  ["honours", "Honours board", "Results and milestones", "badge2"],
-  ["contact", "Contact terminal", "Email and links", "logo"],
+  { id: "overview", label: "Overview", icon: "home" },
+  { id: "projects", label: "Projects", icon: "grid" },
+  { id: "skills", label: "Skills", icon: "code" },
+  {
+    id: "competitive-programming",
+    label: "Competitive programming",
+    icon: "chart",
+  },
+  { id: "honours", label: "Honours", icon: "award" },
+  { id: "profile", label: "About", icon: "user" },
+  { id: "contact", label: "Contact", icon: "mail" },
 ];
-const quickId = (id) => (id === "contests" ? "competitive-programming" : id);
-const img = (file, root = "") =>
-  file === "profile"
-    ? '<span class="portrait-icon" aria-hidden="true">AS</span>'
-    : `<img class="icon" alt="" src="${root}art/${file}.png" width="24" height="24">`;
-const tags = (xs) =>
-  '<ul class="tags">' + xs.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
-const contact = () =>
-  `<p>For project discussions and opportunities, email me or find me on GitHub and LinkedIn.</p><div class="links"><a href="mailto:${data.email}">${data.email}</a><a href="${data.github}">GitHub</a><a href="${data.linkedin}">LinkedIn</a></div>`;
-export function projectEntry(p) {
-  return `<p class="lead">${p.summary}</p><h3>How it works</h3><p>${p.decision}</p><h3>Result</h3><p>${p.result}</p>${tags(p.stack)}<a class="solid" href="${p.url}">View repository</a>`;
+const symbols = {
+  home: '<path d="m3 10 9-7 9 7v11H3zM9 21v-7h6v7"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  code: '<path d="m8 6-6 6 6 6m8 0 6-6-6-6m-2-3-4 18"/>',
+  chart: '<path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/>',
+  award: '<circle cx="12" cy="9" r="5"/><path d="m8 13-2 8 6-3 6 3-2-8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  file: '<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 14h8m-8 3h6"/>',
+  link: '<path d="M9 5h10v10m0-10-14 14"/>',
+  prism: '<path d="M2 13h5l3-7 4 13 3-6h5"/>',
+  reviewpilot:
+    '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10m12-9a8 8 0 0 1-8 8H6"/>',
+  "quick-flow":
+    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 0v10m3-6h5m-5 3h5"/>',
+  "cf-recommender": '<path d="M4 20h16M7 17v-5m5 5V8m5 9V4"/>',
+};
+export const icon = (name) =>
+  `<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>`;
+
+const escape = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const text = (value) => escape(value);
+const source = (href, label) =>
+  `<a class="text-link" href="${escape(href)}">${label}</a>`;
+const tags = (stack) =>
+  `<ul class="tags" aria-label="Technology stack">${stack.map((item) => `<li>${text(item)}</li>`).join("")}</ul>`;
+
+export function header(quick) {
+  const home = quick ? "../" : "./";
+  return `<a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="${home}"><span class="monogram" aria-hidden="true">AS</span><span>${text(data.name)}</span></a>
+    <div class="top-actions">
+      ${quick ? "" : `<button type="button" class="search-trigger" aria-label="Search portfolio" data-open-search hidden>${icon("search")}<span>Search portfolio</span><kbd>Ctrl K</kbd></button>`}
+      <a class="quick-link" href="${quick ? "../" : "quick/"}">${quick ? "Portfolio" : "Quick View"}</a>
+      <a class="button primary resume" href="${home}Atharv_Sonje.pdf">${icon("file")} Résumé</a>
+    </div>
+  </header>`;
 }
-function projectLinks(quick, root) {
-  return projects
+
+export function navigation(quick) {
+  const list = sections.filter(({ id }) => id !== "overview" || !quick);
+  return list
     .map(
-      (p) =>
-        `<a class="directory-row" ${quick ? "" : 'data-screen="' + p.id + '"'} href="${quick ? "#" : "quick/#"}${p.id}">${img(p.icon, root)}<span><strong>${p.name}</strong><small>${p.field}</small></span></a>`,
+      ({ id, label, icon: key }) =>
+        `<a href="#${id}" ${id === "overview" ? 'aria-current="location"' : ""}>${icon(key)} <span>${label}</span></a>`,
     )
     .join("");
 }
-export function directory() {
-  return sections
-    .map(
-      ([id, label, hint, icon]) =>
-        `<a class="directory-row" href="quick/#${quickId(id)}" data-screen="${id}">${img(icon)}<span><strong>${label}</strong><small>${hint}</small></span><i class="chev" aria-hidden="true"></i></a>`,
-    )
-    .join("");
+
+export function hero() {
+  return `<section class="hero" id="overview">
+    <div class="hero-copy">
+      <p class="eyebrow">Computer Science · IIIT Jabalpur</p>
+      <h1>Atharv <mark>Sonje</mark></h1>
+      <p class="hero-intro">${text(data.intro)}</p>
+      <div class="hero-links"><a class="button primary" href="#projects">Explore projects</a><a class="button" href="${escape(data.github)}">GitHub ${icon("link")}</a></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-grid"></div>
+      <div class="visual-window window-back">
+        <div class="window-bar"><i></i><i></i><i></i><span>review.yml</span></div>
+        <div class="code-preview"><p><b>1</b><span>name:</span> ReviewPilot</p><p><b>2</b><span>on:</span> pull_request</p><p><b>3</b><span>jobs:</span></p><p><b>4</b> &nbsp; review:</p></div>
+      </div>
+      <div class="visual-window window-front">
+        <div class="window-bar"><i></i><i></i><i></i><span>Prism</span></div>
+        <div class="window-body"><span class="visual-label">ROUND-TRIP LATENCY</span><span class="visual-value">RTT <small>ms</small></span>
+        <div class="bars">${[24, 38, 28, 46, 33, 61, 44, 77, 53, 94, 69, 57, 78, 49].map((height) => `<i style="--height:${height}%"></i>`).join("")}</div></div>
+      </div>
+    </div>
+  </section>`;
 }
-function section(id, quick = false) {
-  const root = quick ? "../" : "";
-  switch (id) {
-    case "profile":
-      return `<p class="lead">${data.name}</p><p>${data.role}</p><p>${data.about}</p><p class="fact">${data.education}</p><a class="solid" href="${root}Atharv_Sonje.pdf">View résumé</a>`;
-    case "projects":
-      return projectLinks(quick, root);
-    case "skills":
-      return skills
-        .map((s) => {
-          const p = projects.find((x) => x.id === s.project);
-          return `<div class="record"><h3>${s.name}</h3><p>${s.tools}</p><a ${quick ? "" : 'data-screen="' + p.id + '"'} href="${quick ? "#" : "quick/#"}${p.id}">${p.name}</a></div>`;
-        })
-        .join("");
-    case "contests":
-      return `<p class="lead">1,600+ problems solved</p><p>Ratings from my résumé.</p>${quick ? "" : '<div id="pin-preview" aria-live="polite"></div>'}<div class="ranks">${rankings
-        .map((r, i) => {
-          const inner = `${img("badge" + i, root)}<span><strong>${r.name}</strong><small>${r.rank}</small></span><b>${r.rating}</b>`;
-          return quick
-            ? `<div class="rank">${inner}</div>`
-            : `<button class="rank" data-pin="${i}" aria-pressed="${i === 0}">${inner}</button>`;
-        })
-        .join("")}</div>`;
-    case "honours":
-      return honours
-        .map(
-          (h) =>
-            `<div class="record"><h3>${h.title}</h3><p>${h.text}</p></div>`,
-        )
-        .join("");
-    case "contact":
-      return contact();
-  }
+
+function projectCard(project, quick) {
+  const copy = `<p>${text(project.decision)}</p><p>${text(project.result)}</p>`;
+  return `<article class="project-card ${project.accent}" id="${project.id}">
+      ${quick ? "" : `<div class="card-meta"><span class="project-icon">${icon(project.id)}</span><span>${text(project.field)}</span></div>`}
+      <h3>${text(project.name)}</h3>
+      ${project.alternateName ? `<p class="alternate-name">${text(project.alternateName)} · Team hackathon project</p>` : ""}
+      <p>${text(project.summary)}</p>
+      ${quick ? copy : ""}
+      ${tags(project.stack)}
+      <div class="card-actions">${source(project.url, "GitHub " + icon("link"))}</div>
+      ${quick ? "" : `<details><summary>Project details</summary>${copy}</details>`}
+    </article>`;
 }
-export function templates() {
-  return [
-    ["menu", "Campus menu", directory()],
-    ...sections.map(([id, label]) => [id, label, section(id)]),
-    ...projects.map((p) => [p.id, p.name, projectEntry(p)]),
-  ]
-    .map(
-      ([id, title, html]) =>
-        `<template id="entry-${id}" data-title="${title}">${html}</template>`,
-    )
-    .join("");
+
+export function projects(quick) {
+  return `<section id="projects" class="section">
+    <div class="section-heading"><h2>${quick ? "Projects" : "Selected projects"}</h2>${quick ? "" : source(data.github, "View GitHub " + icon("link"))}</div>
+    <div class="${quick ? "project-list" : "project-grid"}">${data.projects.map((project) => projectCard(project, quick)).join("")}</div>
+  </section>`;
 }
-export function quickBody() {
-  return `<div class="quick-intro"><h1>${data.name}</h1><p class="lead">${data.role}</p><p>${data.intro}</p><div class="links"><a href="../Atharv_Sonje.pdf">Résumé</a><a href="${data.github}">GitHub</a><a href="mailto:${data.email}">Email</a></div></div>
-<nav class="quick-index" aria-label="Portfolio sections">${[
-    ["projects", "Projects"],
-    ["competitive-programming", "Competitive programming"],
-    ["skills", "Skills"],
-    ["honours", "Honours"],
-    ["profile", "About"],
-    ["contact", "Contact"],
-  ]
-    .map(([id, label]) => `<a href="#${id}">${label}</a>`)
-    .join("")}</nav>
-<section id="projects"><h2>Projects</h2>${projects.map((p) => `<article id="${p.id}" class="quick-card"><div class="entry-heading">${img(p.icon, "../")}<h3>${p.name}</h3></div>${projectEntry(p).replaceAll("<h3>", "<h4>").replaceAll("</h3>", "</h4>")}</article>`).join("")}</section>
-${[
-  ["contests", "Competitive programming"],
-  ["skills", "Skills"],
-  ["honours", "Honours"],
-  ["profile", "About"],
-  ["contact", "Contact"],
-]
-  .map(
-    ([id, label]) =>
-      `<section id="${quickId(id)}"><h2>${label}</h2>${section(id, true)}</section>`,
-  )
-  .join("")}`;
+
+export function background() {
+  return `<section id="skills" class="section"><div class="section-heading"><h2>Skills</h2></div>
+    <div class="skill-grid">${data.skills.map((group) => `<div class="panel skill"><h3>${text(group.name)}</h3><p>${text(group.tools)}</p><a class="text-link" href="#${group.project}">${text(data.projects.find((p) => p.id === group.project).name)}</a></div>`).join("")}</div>
+  </section>
+  <section id="competitive-programming" class="section"><div class="section-heading"><h2>Competitive programming</h2></div>
+    <div class="rank-panel panel"><table><caption>Ratings from my résumé</caption><thead><tr><th scope="col">Platform</th><th scope="col">Rank</th><th scope="col">Rating</th></tr></thead><tbody>${data.rankings.map(({ name, rank, rating }) => `<tr><th scope="row">${text(name)}</th><td>${text(rank)}</td><td>${text(rating)}</td></tr>`).join("")}</tbody></table></div>
+  </section>
+  <section id="honours" class="section"><div class="section-heading"><h2>Honours</h2></div>
+    <div class="honour-grid">${data.honours.map(({ title, text: description }) => `<div class="panel honour"><span class="project-icon">${icon("award")}</span><div><h3>${text(title)}</h3><p>${text(description)}</p></div></div>`).join("")}</div>
+  </section>
+  <section id="profile" class="section"><div class="section-heading"><h2>About</h2></div><div class="panel prose"><p>${text(data.about)}</p><p class="education">${text(data.education)}</p></div></section>
+  <section id="contact" class="section"><div class="section-heading"><h2>Contact</h2></div><div class="panel contact-links">${source("mailto:" + data.email, icon("mail") + " " + text(data.email))}${source(data.github, "GitHub " + icon("link"))}${source(data.linkedin, "LinkedIn " + icon("link"))}</div></section>`;
 }
-export function projectCards() {
-  return data.projects
-    .map(
-      (p) =>
-        `<article class="project-card"><div class="card-top">${img(p.icon)}<span>${p.field}</span></div><h3><a data-screen="${p.id}" href="quick/#${p.id}">${p.name}</a></h3><p>${p.summary}</p><a class="code-link" href="${p.url}">GitHub repository</a></article>`,
-    )
-    .join("");
+
+export function footer(quick) {
+  return `<footer><span>${text(data.name)}</span><a href="${quick ? "../" : ""}downloads/">Downloads</a></footer>`;
 }

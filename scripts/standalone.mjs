@@ -1,86 +1,152 @@
-// Create an offline edition of the production build. It can be opened via file://.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { resolve, extname, dirname } from "node:path";
+// Package the static portfolio and recruiter view into a file that opens offline.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, extname, resolve } from "node:path";
 
 const dist = resolve("dist");
 const read = (path) => readFileSync(resolve(dist, path), "utf8");
+const origin = "https://portfolio.invalid";
 const mime = {
-  ".png": "image/png",
-  ".woff": "font/woff",
-  ".tmj": "application/json",
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".ico": "image/x-icon",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
   ".pdf": "application/pdf",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
 };
-const dataURL = (path) =>
-  "data:" +
-  mime[extname(path)] +
-  ";base64," +
-  readFileSync(resolve(dist, path)).toString("base64");
-const world = read("index.html"),
-  quick = read("quick/index.html");
-const script = world.match(/<script[^>]*src="([^"]+\.js)"[^>]*><\/script>/)[1];
-const sheet = world.match(/<link[^>]*href="([^"]+\.css)"[^>]*>/)[1];
-const css = read(sheet).replace(
-  /url\(\.\.\/art\/field\.woff\)/g,
-  "url(" + dataURL("art/field.woff") + ")",
-);
-const body = (html) => html.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];
-const inlineImages = (html) =>
-  html.replace(
-    /src="(?:\.\.\/)?(art\/[\w-]+\.png)"/g,
-    (_, path) => 'src="' + dataURL(path) + '"',
+
+function embed(path) {
+  return (
+    "data:" +
+    mime[extname(path).toLowerCase()] +
+    ";base64," +
+    readFileSync(resolve(dist, path)).toString("base64")
   );
-const resume = dataURL("Atharv_Sonje.pdf");
-const resumeLinks = (html) =>
-  html.replace(
-    /href="(?:\.\.\/)?Atharv_Sonje\.pdf"/g,
-    'href="#offline-resume" data-resume',
+}
+
+function localURL(href, from) {
+  const url = new URL(href, origin + "/" + from);
+  return url.origin === origin ? url : null;
+}
+
+function inlineAsset(href, from) {
+  if (href.startsWith("#")) return href;
+  const url = localURL(href, from);
+  if (!url) return href;
+  const path = decodeURIComponent(url.pathname.slice(1));
+  return mime[extname(path).toLowerCase()] && existsSync(resolve(dist, path))
+    ? embed(path) + url.hash
+    : href;
+}
+
+const pages = [
+  { page: "index.html", view: "offline-portfolio", prefix: "" },
+  { page: "quick/index.html", view: "offline-quick", prefix: "q-" },
+].map((page) => ({ ...page, html: read(page.page) }));
+const [portfolio, quick] = pages;
+
+const stylesheetPaths = new Set();
+for (const { page, html } of pages) {
+  for (const link of html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi)) {
+    const href = link[0].match(/\bhref="([^"]+)"/)?.[1];
+    const url = href && localURL(href, page);
+    if (url) stylesheetPaths.add(url.pathname.slice(1));
+  }
+}
+const css = [...stylesheetPaths]
+  .map((path) =>
+    read(path).replace(
+      /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"]+))\s*\)/g,
+      (_, double, single, unquoted) =>
+        "url(" + JSON.stringify(inlineAsset((double ?? single ?? unquoted).trim(), path)) + ")",
+    ),
+  )
+  .join("\n");
+
+const idReferences = /\s(aria-(?:activedescendant|controls|describedby|details|errormessage|flowto|labelledby|owns)|for|headers|list)="([^"]+)"/g;
+
+function linkAttributes(href, source) {
+  const url = localURL(href, source.page);
+  if (!url) return ' href="' + href + '"';
+  if (url.pathname === "/Atharv_Sonje.pdf") {
+    return ' href="#offline-resume" data-offline-resume';
+  }
+  if (url.pathname === "/downloads/") {
+    return ' href="https://atharvps13.github.io/APS_Portfolio/downloads/"';
+  }
+  const page = pages.find(
+    (entry) =>
+      url.pathname === "/" + entry.page ||
+      url.pathname === "/" + entry.page.replace("index.html", ""),
   );
-const gameBody = resumeLinks(inlineImages(body(world)))
-  .replaceAll('href="quick/"', 'href="#q-home"')
-  .replaceAll('href="quick/#', 'href="#q-')
-  .replaceAll('href="./"', 'href="#campus"');
-const quickBody = resumeLinks(inlineImages(body(quick)))
-  .replace(/id="([^"]+)"/g, 'id="q-$1"')
-  .replace(/href="#(?!offline-resume)([^"]+)"/g, 'href="#q-$1"')
-  .replaceAll('href="../"', 'href="#campus"')
-  .replaceAll('href="./"', 'href="#q-home"');
-const files = [
-  "art/courtyard-tiles.png",
-  "art/lab-tiles.png",
-  "art/actors.png",
-  "art/guide.png",
-  "maps/courtyard.tmj",
-  "maps/lab.tmj",
-  ...["badge0", "badge1", "badge2", "badge3", "prism", "review", "cf"].map(
-    (n) => "art/" + n + ".png",
-  ),
-];
-const manifest = Object.fromEntries(files.map((path) => [path, dataURL(path)]));
+  if (!page) return ' href="' + href + '"';
+  const target = url.hash ? page.prefix + url.hash.slice(1) : page.view;
+  return ' href="#' + target + '"';
+}
+
+function inlineBody(page) {
+  const body = page.html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1];
+  if (!body) throw Error("No page body in " + page.page);
+  return body.replace(/<[a-z][^>]*>/gi, (tag) =>
+    tag
+      .replace(/\sid="([^"]+)"/g, (_, id) => ' id="' + page.prefix + id + '"')
+      .replace(idReferences, (_, name, ids) =>
+        " " + name + '="' + ids.split(/\s+/).map((id) => page.prefix + id).join(" ") + '"',
+      )
+      .replace(/\shref="([^"]+)"/g, (_, href) => linkAttributes(href, page))
+      .replace(/\s(src|poster)="([^"]+)"/g, (_, attr, href) =>
+        " " + attr + '="' + inlineAsset(href, page.page) + '"',
+      ),
+  );
+}
+
+const fontLicensePath = resolve(dist, "fonts/inter-OFL.txt");
+const fontLicense = existsSync(fontLicensePath)
+  ? "<!-- Inter font license\n" + readFileSync(fontLicensePath, "utf8").replaceAll("-->", "-- >") + "\n-->"
+  : "";
+const viewCSS = `
+#offline-portfolio, #offline-resume, [data-open-search] { display: none !important; }
+#offline-portfolio:target, #offline-portfolio:has(:target), #offline-resume:target { display: block !important; }
+#offline-portfolio:target ~ #offline-quick, #offline-portfolio:has(:target) ~ #offline-quick,
+body:has(#offline-resume:target) #offline-quick { display: none !important; }
+#offline-resume { padding: 3rem 1.5rem; max-width: 36rem; margin-inline: auto; }
+#offline-resume p { margin-block: 1rem; }
+`;
 const glue = `
-const world=document.querySelector('#offline-world');
-const quick=document.querySelector('#offline-quick');
-const pdf=document.querySelector('#offline-resume a').href;
-function resumeLinks(root){
-  root.querySelectorAll('[data-resume]').forEach(a=>{a.href=pdf;a.download='Atharv_Sonje.pdf';});
+const pdf = document.getElementById("offline-pdf").href;
+for (const link of document.querySelectorAll("[data-offline-resume]")) {
+  link.href = pdf;
+  link.download = "Atharv_Sonje.pdf";
 }
-resumeLinks(document);
-document.querySelectorAll('template').forEach(t=>resumeLinks(t.content));
-function switchView(){
-  const id=location.hash.slice(1);
-  const reading=id.startsWith('q-') || id==='offline-resume';
-  const dialog=document.querySelector('dialog[open]');
-  if(reading && dialog)dialog.close();
-  world.hidden=reading;quick.hidden=!reading;
-  document.title=reading?'Atharv Sonje · Quick View':'Atharv Sonje · Computing Lab';
-  requestAnimationFrame(()=>{
-    if(reading && id!=='q-home')document.getElementById(id)?.scrollIntoView();
-    else window.scrollTo(0,0);
-  });
-}
-addEventListener('hashchange',switchView);switchView();`;
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atharv Sonje · Computing Lab</title><style>${css}\n[hidden]{display:none!important}</style></head>
-<body><div id="offline-world" hidden>${gameBody}</div><div id="offline-quick">${quickBody}<div class="container" id="offline-resume"><a download="Atharv_Sonje.pdf" href="${resume}">Download résumé PDF</a></div></div><script>window.campusAssets=${JSON.stringify(manifest)};</script><script>${glue}</script><script type="module">${read(script).replaceAll("</script", "<\\/script")}</script></body></html>`;
-const out = resolve(process.argv[2] || "dist/Atharv-Computing-Lab.html");
-mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, html);
-console.log("Saved", out);
+`;
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atharv Sonje · Offline portfolio</title>
+  ${fontLicense}
+  <style>${css}\n${viewCSS}</style>
+</head>
+<body>
+  <div id="${portfolio.view}">${inlineBody(portfolio)}</div>
+  <div id="${quick.view}">${inlineBody(quick)}</div>
+  <section id="offline-resume">
+    <h1>Atharv Sonje’s résumé</h1>
+    <p><a id="offline-pdf" href="${embed("Atharv_Sonje.pdf")}" download="Atharv_Sonje.pdf">Download résumé PDF</a></p>
+    <p><a href="#offline-quick">Return to Quick View</a></p>
+  </section>
+  <script>${glue}</script>
+</body>
+</html>
+`;
+
+const output = resolve(process.argv[2] || "dist/Atharv-Computing-Lab.html");
+mkdirSync(dirname(output), { recursive: true });
+writeFileSync(output, html);
+console.log("Saved", output);

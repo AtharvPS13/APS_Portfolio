@@ -1,11 +1,14 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import {
-  templates,
-  quickBody,
-  directory,
-  projectCards,
+  header,
+  navigation,
+  hero,
+  projects,
+  background,
+  footer,
 } from "./scripts/content.mjs";
+
 export default defineConfig({
   base: process.env.PAGES_BASE || "./",
   plugins: [
@@ -13,12 +16,17 @@ export default defineConfig({
       name: "portfolio-content",
       transformIndexHtml: {
         order: "pre",
-        handler(html) {
+        handler(html, { filename }) {
+          const quick = filename
+            .replaceAll("\\", "/")
+            .endsWith("/quick/index.html");
           return html
-            .replace("<!--entries-->", templates())
-            .replace("<!--quick-->", quickBody())
-            .replace("<!--directory-->", directory())
-            .replace("<!--projects-->", projectCards());
+            .replace("<!--header-->", () => header(quick))
+            .replace("<!--navigation-->", () => navigation(quick))
+            .replace("<!--hero-->", () => hero())
+            .replace("<!--projects-->", () => projects(quick))
+            .replace("<!--background-->", () => background())
+            .replace("<!--footer-->", () => footer(quick));
         },
       },
     },
@@ -26,7 +34,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        world: resolve("index.html"),
+        index: resolve("index.html"),
         quick: resolve("quick/index.html"),
       },
     },

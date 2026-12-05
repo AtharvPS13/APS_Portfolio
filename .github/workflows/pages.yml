@@ -1,4 +1,4 @@
-name: Publish campus to GitHub Pages
+name: Publish portfolio to GitHub Pages
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ permissions:
   contents: write
   pages: write
 concurrency:
-  group: campus-publication
+  group: portfolio-publication
   cancel-in-progress: false
 jobs:
   publish:
@@ -28,15 +28,15 @@ jobs:
       - name: Update the Pages publishing branch
         run: |
           git fetch origin gh-pages
-          git worktree add -b publication "$RUNNER_TEMP/campus-pages" origin/gh-pages
-          rsync --archive --delete --exclude=.git dist/ "$RUNNER_TEMP/campus-pages/"
-          cd "$RUNNER_TEMP/campus-pages"
+          git worktree add -b publication "$RUNNER_TEMP/portfolio-pages" origin/gh-pages
+          rsync --archive --delete --exclude=.git dist/ "$RUNNER_TEMP/portfolio-pages/"
+          cd "$RUNNER_TEMP/portfolio-pages"
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
           if ! git diff --cached --quiet; then
-            git commit -m "Publish campus from $GITHUB_SHA"
+            git commit -m "Publish portfolio from $GITHUB_SHA"
             git push origin HEAD:gh-pages
           fi
       - name: Request a Pages build
