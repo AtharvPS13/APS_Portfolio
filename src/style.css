@@ -231,7 +231,8 @@ dialog::backdrop { background: #251f1a65; }
 }
 @media (max-width: 370px) {
   .top-actions { padding-right: 8px; }
-  .wordmark { padding-left: 8px; }
+  .wordmark { padding-inline: 10px; }
+  .wordmark > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .project-index { grid-template-columns: 1fr; }
   .project-index a:nth-child(odd) { border-left: 0; }
   .project-index a { padding: 6px 12px; }
