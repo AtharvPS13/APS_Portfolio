@@ -1,0 +1,7 @@
+Platform marks identify the corresponding competitive programming websites.
+
+Codeforces, LeetCode and CodeChef — Simple Icons v13
+https://github.com/simple-icons/simple-icons/tree/13.0.0/icons
+
+AtCoder — favicon served by AtCoder
+https://img.atcoder.jp/assets/favicon.png
