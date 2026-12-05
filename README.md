@@ -19,7 +19,7 @@ Run `npm test` to verify the content and internal links, `npm run build` for pro
 - Replace `public/Atharv_Sonje.pdf` to update the résumé.
 - `scripts/content.mjs` renders shared content for the homepage and `quick/`.
 - `src/style.css` defines the visual theme. The Bricolage Grotesque license is in `public/fonts/bricolage-OFL.txt`.
-- `src/main.ts` handles portfolio search and section highlighting. `public/favourites.js` saves starred projects in the browser.
+- `src/main.ts` handles portfolio search and section highlighting. Project star links open the repositories on GitHub.
 
 ## Publish and download
 

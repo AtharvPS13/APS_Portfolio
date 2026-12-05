@@ -158,8 +158,7 @@ const html = `<!doctype html>
     <p><a id="offline-pdf" href="${embed("Atharv_Sonje.pdf")}" download="Atharv_Sonje.pdf">Download résumé PDF</a></p>
     <p><a href="#offline-quick">Return to Quick View</a></p>
   </section>
-  <script>${glue}
-${read("favourites.js")}</script>
+  <script>${glue}</script>
 </body>
 </html>
 `;

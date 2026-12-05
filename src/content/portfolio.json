@@ -3,8 +3,8 @@
   "role": "Computer science student at IIIT Jabalpur",
   "intro": "I build systems and developer tools, from low-level network monitoring to practical apps for coding and focused work.",
   "about": [
-    "A latency spike, a noisy code review, and a stubborn wrong answer all make me ask the same question. What is the system actually doing?",
-    "I study computer science at IIIT Jabalpur and build tools that answer that question. Prism makes TCP behaviour visible. ReviewPilot points reviewers to the rules that matter. Competitive programming keeps me honest about edge cases."
+    "I’m Atharv, a computer science student at IIIT Jabalpur. I like problems that make me change my mind halfway through. A contest problem can look obvious until one edge case sends me back to the whiteboard.",
+    "I enjoy working through that moment with other people. At BitByte, I help newer programmers find a foothold in contests and get comfortable explaining their reasoning."
   ],
   "education": "B.Tech in Computer Science · 2024–2028 · CGPA 9.2/10",
   "github": "https://github.com/AtharvPS13",
@@ -18,12 +18,7 @@
       "summary": "A passive network monitor that estimates round-trip latency and flags bufferbloat.",
       "decision": "A C++ capture loop tracks TCP state. A lock-free ring buffer stores events while a separate HTTP server feeds a live dashboard.",
       "result": "200,000 events in a 6 MB buffer, tested with 10,000 concurrent reads and writes.",
-      "stack": [
-        "C++17",
-        "libpcap",
-        "POSIX sockets",
-        "React"
-      ],
+      "stack": ["C++17", "libpcap", "POSIX sockets", "React"],
       "url": "https://github.com/AtharvPS13/Prism",
       "accent": "mint"
     },
@@ -34,12 +29,7 @@
       "summary": "A GitHub Action that reviews pull requests against a repository’s own guidelines.",
       "decision": "Tree-sitter extracts changed functions. A retrieval API finds relevant guidelines and earlier decisions before inline feedback is posted with citations.",
       "result": "249 tests across the review pipeline, including verification, repair, and failure paths.",
-      "stack": [
-        "Python",
-        "Tree-sitter",
-        "pgvector",
-        "GitHub Actions"
-      ],
+      "stack": ["Python", "Tree-sitter", "pgvector", "GitHub Actions"],
       "url": "https://github.com/AtharvPS13/ReviewPilot",
       "accent": "lavender"
     },
@@ -52,12 +42,7 @@
       "summary": "An Electron desktop app for saving and launching workspaces with the tools, files, and commands you need.",
       "decision": "Workspaces store their app and command setup in local JSON. Opening a workspace launches its tools together. An optional Linux-only feature blocks selected distracting apps.",
       "result": "For this team hackathon project, I implemented workspace creation and local persistence, then added recent-workspace ordering.",
-      "stack": [
-        "Electron",
-        "React",
-        "Node.js",
-        "Tailwind CSS"
-      ],
+      "stack": ["Electron", "React", "Node.js", "Tailwind CSS"],
       "url": "https://github.com/AtharvPS13/use-Flow"
     },
     {
@@ -67,12 +52,7 @@
       "summary": "Personalised practice recommendations from a contestant’s Codeforces history.",
       "decision": "FastAPI collects submissions and ratings. A Random Forest ranks unsolved problems by topic performance and rating features.",
       "result": "A React dashboard pairs recommended problems with submission-accuracy charts.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "React",
-        "Recharts"
-      ],
+      "stack": ["Python", "FastAPI", "React", "Recharts"],
       "url": "https://github.com/AtharvPS13/CF-Problem_Recommender",
       "accent": "blue"
     }
@@ -82,7 +62,7 @@
       "name": "Codeforces",
       "rank": "Specialist",
       "rating": "1,477",
-      "logo": "codeforces.svg"
+      "logo": "codeforces.png"
     },
     {
       "name": "LeetCode",
@@ -115,47 +95,46 @@
   ],
   "skills": [
     {
-      "name": "Measure what the network is doing",
-      "tools": [
-        "C++17",
-        "libpcap",
-        "TCP",
-        "Concurrency"
-      ],
-      "description": "I turn raw packet captures into latency and congestion signals, then test the data structures that carry those events.",
-      "project": "prism"
+      "name": "Languages",
+      "tools": ["Python", "SQL", "C++", "TypeScript", "JavaScript", "Java", "C"]
     },
     {
-      "name": "Make code review easier to act on",
+      "name": "Computer science",
       "tools": [
-        "Python",
-        "Tree-sitter",
-        "pgvector",
-        "GitHub Actions"
-      ],
-      "description": "I trace a changed function from its syntax tree to the relevant repo guidance so reviewers can see where a finding comes from.",
-      "project": "reviewpilot"
+        "Data structures and algorithms",
+        "Concurrency",
+        "Computer networks"
+      ]
     },
     {
-      "name": "Turn contest history into practice",
+      "name": "AI and data",
+      "tools": [
+        "Retrieval-augmented generation",
+        "Vector search",
+        "PostgreSQL",
+        "Supabase",
+        "pgvector"
+      ]
+    },
+    {
+      "name": "APIs and deployment",
       "tools": [
         "FastAPI",
-        "Random Forest",
-        "React",
-        "Recharts"
-      ],
-      "description": "I use rating and topic performance to rank unsolved problems, then show which topics need more practice.",
-      "project": "cf-recommender"
+        "REST APIs",
+        "Docker",
+        "GitHub Actions",
+        "Render",
+        "Vercel"
+      ]
     },
     {
-      "name": "Make desktop routines repeatable",
+      "name": "Foundational knowledge",
       "tools": [
-        "Electron",
-        "React",
-        "Node.js"
-      ],
-      "description": "I build workspace controls that save an app setup locally and bring recently opened setups back to the top.",
-      "project": "quick-flow"
+        "Google ADK",
+        "LLM tracing",
+        "Tokens per second",
+        "Cost per request"
+      ]
     }
   ],
   "experience": [
@@ -169,7 +148,7 @@
       ]
     },
     {
-      "role": "Organiser",
+      "role": "Volunteer",
       "organisation": "HackByte 4.0 · MLH Hackathon",
       "period": "Apr 2026",
       "highlights": [

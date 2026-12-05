@@ -867,13 +867,10 @@ dialog::backdrop {
   align-items: flex-start;
 }
 .skill .tags {
-  margin-bottom: 12px;
+  margin-top: 10px;
 }
-.skill .text-link {
-  margin-top: auto;
-  text-decoration: underline;
-  text-decoration-color: #c8c1ad;
-  text-underline-offset: 3px;
+.skill:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .platform-name {
   display: flex;
@@ -921,79 +918,27 @@ dialog::backdrop {
   align-items: center;
   gap: 10px;
 }
-.star-button,
-.star-filter {
+.repo-star {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: #5a4c2d;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #e5cf91;
+  border-radius: 7px;
+  background: #fff1cd;
+  color: #55431f;
   font-size: 0.86rem;
   font-weight: 650;
+  text-decoration: none;
 }
-.star-button {
-  position: relative;
-  width: 36px;
-  padding: 5px;
-}
-.star-filter {
-  padding: 5px 10px;
-}
-.star-filter svg {
+.repo-star svg {
   width: 15px;
   height: 15px;
-}
-.star-filter span {
-  min-width: 18px;
-  text-align: center;
-  border-radius: 4px;
-  background: #f2ece0;
-  font-size: 0.76rem;
-}
-.star-button:hover,
-.star-filter:hover {
-  border-color: #b8a578;
-}
-.star-button[aria-pressed="true"],
-.star-filter[aria-pressed="true"] {
-  background: #fbebae;
-  border-color: #dfc675;
-}
-.star-button[aria-pressed="true"] svg {
   fill: #f5c849;
 }
-.star-button[aria-pressed="true"] .star-sparkle {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  pointer-events: none;
-  box-shadow:
-    -13px -13px #b59ad7,
-    13px -11px #efb956,
-    -13px 12px #efb956,
-    14px 13px #b59ad7;
-  animation: star-sparkle 420ms ease-out both;
-}
-@keyframes star-sparkle {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.45) rotate(-10deg);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.65) rotate(12deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .star-sparkle {
-    display: none;
-  }
+.repo-star:hover {
+  border-color: #bc9b43;
+  background: #fbe7ad;
 }
 @media (max-width: 520px) {
   .skill-grid {

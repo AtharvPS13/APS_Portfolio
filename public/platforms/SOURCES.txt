@@ -1,7 +1,10 @@
 Platform marks identify the corresponding competitive programming websites.
 
-Codeforces, LeetCode and CodeChef — Simple Icons v13
+LeetCode and CodeChef — Simple Icons v13
 https://github.com/simple-icons/simple-icons/tree/13.0.0/icons
+
+Codeforces — favicon served by Codeforces
+https://codeforces.com/codeforces.org/s/34282/favicon-32x32.png
 
 AtCoder — favicon served by AtCoder
 https://img.atcoder.jp/assets/favicon.png

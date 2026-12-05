@@ -53,8 +53,8 @@ const escape = (value) =>
 const text = (value) => escape(value);
 const source = (href, label) =>
   `<a class="text-link" href="${escape(href)}">${label}</a>`;
-const tags = (stack) =>
-  `<ul class="tags" aria-label="Technology stack">${stack.map((item) => `<li>${text(item)}</li>`).join("")}</ul>`;
+const tags = (stack, label = "Technology stack") =>
+  `<ul class="tags" aria-label="${label}">${stack.map((item) => `<li>${text(item)}</li>`).join("")}</ul>`;
 
 export function header(quick) {
   const home = quick ? "../" : "./";
@@ -104,32 +104,29 @@ export function hero() {
 
 function projectCard(project, quick) {
   const copy = `<p>${text(project.decision)}</p><p>${text(project.result)}</p>`;
-  return `<article class="project-card ${project.accent}" id="${project.id}" data-project="${project.id}">
+  return `<article class="project-card ${project.accent}" id="${project.id}">
       ${quick ? "" : `<div class="card-meta"><span class="project-icon">${icon(project.id)}</span><span>${text(project.field)}</span></div>`}
       <h3>${text(project.name)}</h3>
       ${project.alternateName ? `<p class="alternate-name">${text(project.alternateName)} · Team hackathon project</p>` : ""}
       <p>${text(project.summary)}</p>
       ${quick ? copy : ""}
       ${tags(project.stack)}
-      <div class="card-actions">${source(project.url, "GitHub " + icon("link"))}
-        <button type="button" class="star-button" data-star="${project.id}" aria-label="Star ${text(project.name)}" aria-pressed="false" hidden>${icon("star")}<span class="star-sparkle" aria-hidden="true"></span></button></div>
+      <div class="card-actions"><a class="repo-star" href="${escape(project.url)}" aria-label="Star ${text(project.name)} on GitHub">${icon("star")} Star on GitHub</a></div>
       ${quick ? "" : `<details><summary>Project details</summary>${copy}</details>`}
     </article>`;
 }
 
 export function projects(quick) {
-  return `<section id="projects" class="section" data-projects>
-    <div class="section-heading"><h2>${quick ? "Projects" : "Selected projects"}</h2><button class="star-filter" type="button" data-star-filter aria-pressed="false" title="Show projects saved in this browser" hidden>${icon("star")} Starred <span data-star-count>0</span></button></div>
+  return `<section id="projects" class="section">
+    <div class="section-heading"><h2>${quick ? "Projects" : "Selected projects"}</h2></div>
     <div class="${quick ? "project-list" : "project-grid"}">${data.projects.map((project) => projectCard(project, quick)).join("")}</div>
-    <p class="panel empty-stars" data-star-empty hidden>Star a project to save it here.</p>
-    <p class="visually-hidden" data-star-status role="status"></p>
   </section>`;
 }
 
 export function background(quick) {
   const root = quick ? "../" : "./";
   return `<section id="skills" class="section"><div class="section-heading"><h2>Skills</h2></div>
-    <div class="skill-grid">${data.skills.map((group) => `<div class="panel skill"><h3>${text(group.name)}</h3><p>${text(group.description)}</p>${tags(group.tools)}<a class="text-link" href="#${group.project}">${text(data.projects.find((p) => p.id === group.project).name)}</a></div>`).join("")}</div>
+    <div class="skill-grid">${data.skills.map((group) => `<div class="panel skill"><h3>${text(group.name)}</h3>${tags(group.tools, "Skills")}</div>`).join("")}</div>
   </section>
   <section id="competitive-programming" class="section"><div class="section-heading"><h2>Competitive programming</h2></div>
     <div class="rank-panel panel"><table aria-label="Competitive programming ratings"><thead><tr><th scope="col">Platform</th><th scope="col">Rank</th><th scope="col">Rating</th></tr></thead><tbody>${data.rankings.map(({ name, rank, rating, logo }) => `<tr><th scope="row"><span class="platform-name"><img src="${root}platforms/${logo}" width="20" height="20" alt="">${text(name)}</span></th><td>${text(rank)}</td><td>${text(rating)}</td></tr>`).join("")}</tbody></table></div>
