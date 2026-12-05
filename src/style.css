@@ -239,3 +239,12 @@ dialog::backdrop { background: #251f1a65; }
 @media (prefers-reduced-motion: no-preference) {
   .repo-star, .project-index a, .button, .sidebar nav a { transition: background-color .14s ease; }
 }
+
+.other-projects { overflow: clip; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.other-project { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 15px 18px; }
+.other-project + .other-project { border-top: 1px solid var(--line); }
+.other-project p { margin-top: 3px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 560px) {
+  .other-project { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .other-project .repo-star { grid-column: 2; width: fit-content; }
+}

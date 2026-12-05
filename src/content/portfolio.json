@@ -13,6 +13,7 @@
   "projects": [
     {
       "id": "prism",
+      "selected": true,
       "name": "Prism",
       "field": "Systems",
       "summary": "A passive network monitor that estimates round-trip latency and flags bufferbloat.",
@@ -24,6 +25,7 @@
     },
     {
       "id": "reviewpilot",
+      "selected": true,
       "name": "ReviewPilot",
       "field": "Developer tools",
       "summary": "A GitHub Action that reviews pull requests against a repository’s own guidelines.",
@@ -35,6 +37,7 @@
     },
     {
       "id": "quick-flow",
+      "selected": true,
       "name": "Quick Flow",
       "alternateName": "useFlow",
       "field": "Productivity",
@@ -47,6 +50,7 @@
     },
     {
       "id": "cf-recommender",
+      "selected": true,
       "name": "CF Problem Recommender",
       "field": "Machine learning",
       "summary": "Personalised practice recommendations from a contestant’s Codeforces history.",
@@ -55,6 +59,44 @@
       "stack": ["Python", "FastAPI", "React", "Recharts"],
       "url": "https://github.com/AtharvPS13/CF-Problem_Recommender",
       "accent": "blue"
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "field": "Research tools",
+      "summary": "An Electron app for exploring a PDF as a graph and adding your own notes.",
+      "stack": [
+        "Electron",
+        "React",
+        "TypeScript"
+      ],
+      "accent": "lavender",
+      "url": "https://github.com/AtharvPS13/graphite"
+    },
+    {
+      "id": "atharvps13-portfolio",
+      "name": "AtharvPS13 Portfolio",
+      "field": "Web development",
+      "summary": "The source for this portfolio, including project search and a recruiter-friendly Quick View.",
+      "stack": [
+        "TypeScript",
+        "Vite",
+        "GitHub Pages"
+      ],
+      "accent": "mint",
+      "url": "https://github.com/AtharvPS13/APS_Portfolio"
+    },
+    {
+      "id": "password-generator",
+      "name": "Password Generator",
+      "field": "Web tools",
+      "summary": "A React app with adjustable password length, optional numbers and symbols, and one-click copying.",
+      "stack": [
+        "React",
+        "JavaScript"
+      ],
+      "accent": "peach",
+      "url": "https://github.com/AtharvPS13/Password_Generator"
     }
   ],
   "rankings": [
