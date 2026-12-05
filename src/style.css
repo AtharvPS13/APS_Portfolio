@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Inter Variable";
-  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -31,7 +31,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    1rem/1.55 "Inter Variable",
+    1rem/1.55 "Bricolage Grotesque",
     Inter,
     system-ui,
     sans-serif;
@@ -855,5 +855,152 @@ dialog::backdrop {
   .wordmark > span:last-child {
     position: absolute;
     clip-path: inset(50%);
+  }
+}
+
+.skill-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.skill .tags {
+  margin-bottom: 12px;
+}
+.skill .text-link {
+  margin-top: auto;
+  text-decoration: underline;
+  text-decoration-color: #c8c1ad;
+  text-underline-offset: 3px;
+}
+.platform-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.platform-name img {
+  flex: none;
+  object-fit: contain;
+}
+.prose p + p {
+  margin-top: 9px;
+}
+.prose p:first-child {
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.experience-list {
+  display: grid;
+  gap: 10px;
+}
+.experience {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  border-left: 4px solid #d8c9ec;
+}
+.experience .organisation {
+  margin-top: 4px;
+}
+.experience .period {
+  flex: none;
+  font: 0.76rem/1.4 var(--mono);
+}
+.experience ul {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.star-button,
+.star-filter {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: #5a4c2d;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.star-button {
+  position: relative;
+  width: 36px;
+  padding: 5px;
+}
+.star-filter {
+  padding: 5px 10px;
+}
+.star-filter svg {
+  width: 15px;
+  height: 15px;
+}
+.star-filter span {
+  min-width: 18px;
+  text-align: center;
+  border-radius: 4px;
+  background: #f2ece0;
+  font-size: 0.76rem;
+}
+.star-button:hover,
+.star-filter:hover {
+  border-color: #b8a578;
+}
+.star-button[aria-pressed="true"],
+.star-filter[aria-pressed="true"] {
+  background: #fbebae;
+  border-color: #dfc675;
+}
+.star-button[aria-pressed="true"] svg {
+  fill: #f5c849;
+}
+.star-button[aria-pressed="true"] .star-sparkle {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow:
+    -13px -13px #b59ad7,
+    13px -11px #efb956,
+    -13px 12px #efb956,
+    14px 13px #b59ad7;
+  animation: star-sparkle 420ms ease-out both;
+}
+@keyframes star-sparkle {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.45) rotate(-10deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65) rotate(12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-sparkle {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+  .experience {
+    flex-direction: column;
+    gap: 8px;
   }
 }

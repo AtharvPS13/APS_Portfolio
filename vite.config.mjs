@@ -25,8 +25,8 @@ export default defineConfig({
             .replace("<!--navigation-->", () => navigation(quick))
             .replace("<!--hero-->", () => hero())
             .replace("<!--projects-->", () => projects(quick))
-            .replace("<!--background-->", () => background())
-            .replace("<!--footer-->", () => footer(quick));
+            .replace("<!--background-->", () => background(quick))
+            .replace("<!--footer-->", () => footer());
         },
       },
     },

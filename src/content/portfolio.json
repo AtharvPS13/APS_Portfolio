@@ -2,11 +2,14 @@
   "name": "Atharv Sonje",
   "role": "Computer science student at IIIT Jabalpur",
   "intro": "I build systems and developer tools, from low-level network monitoring to practical apps for coding and focused work.",
-  "about": "I study computer science at IIIT Jabalpur. At BitByte, I run contests and workshops and have helped over 20 juniors get started with competitive programming. I also helped organise HackByte 4.0, an MLH hackathon.",
+  "about": [
+    "A latency spike, a noisy code review, and a stubborn wrong answer all make me ask the same question. What is the system actually doing?",
+    "I study computer science at IIIT Jabalpur and build tools that answer that question. Prism makes TCP behaviour visible. ReviewPilot points reviewers to the rules that matter. Competitive programming keeps me honest about edge cases."
+  ],
   "education": "B.Tech in Computer Science · 2024–2028 · CGPA 9.2/10",
   "github": "https://github.com/AtharvPS13",
   "linkedin": "https://www.linkedin.com/in/atharv-sonje/",
-  "email": "sonjeatharv1308@gmail.com",
+  "email": "atharvsonje1308@gmail.com",
   "projects": [
     {
       "id": "prism",
@@ -78,22 +81,26 @@
     {
       "name": "Codeforces",
       "rank": "Specialist",
-      "rating": "1,477"
+      "rating": "1,477",
+      "logo": "codeforces.svg"
     },
     {
       "name": "LeetCode",
       "rank": "Knight",
-      "rating": "2,033"
+      "rating": "2,033",
+      "logo": "leetcode.svg"
     },
     {
       "name": "CodeChef",
       "rank": "3-star",
-      "rating": "1,704"
+      "rating": "1,704",
+      "logo": "codechef.svg"
     },
     {
       "name": "AtCoder",
       "rank": "Green",
-      "rating": "1,139"
+      "rating": "1,139",
+      "logo": "atcoder.png"
     }
   ],
   "honours": [
@@ -108,19 +115,67 @@
   ],
   "skills": [
     {
-      "name": "Systems & networking",
-      "tools": "C++, TCP, POSIX sockets, multithreading",
+      "name": "Measure what the network is doing",
+      "tools": [
+        "C++17",
+        "libpcap",
+        "TCP",
+        "Concurrency"
+      ],
+      "description": "I turn raw packet captures into latency and congestion signals, then test the data structures that carry those events.",
       "project": "prism"
     },
     {
-      "name": "Developer tooling & AI",
-      "tools": "Python, Docker, Tree-sitter, vector search",
+      "name": "Make code review easier to act on",
+      "tools": [
+        "Python",
+        "Tree-sitter",
+        "pgvector",
+        "GitHub Actions"
+      ],
+      "description": "I trace a changed function from its syntax tree to the relevant repo guidance so reviewers can see where a finding comes from.",
       "project": "reviewpilot"
     },
     {
-      "name": "Applied ML & web",
-      "tools": "FastAPI, Random Forest modelling, React, TypeScript",
+      "name": "Turn contest history into practice",
+      "tools": [
+        "FastAPI",
+        "Random Forest",
+        "React",
+        "Recharts"
+      ],
+      "description": "I use rating and topic performance to rank unsolved problems, then show which topics need more practice.",
       "project": "cf-recommender"
+    },
+    {
+      "name": "Make desktop routines repeatable",
+      "tools": [
+        "Electron",
+        "React",
+        "Node.js"
+      ],
+      "description": "I build workspace controls that save an app setup locally and bring recently opened setups back to the top.",
+      "project": "quick-flow"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Core Member, Competitive Programming Wing",
+      "organisation": "BitByte · The Programming Club",
+      "period": "Aug 2025 – Present",
+      "highlights": [
+        "Ran coding contests, beginner workshops, and sessions for 200+ attendees.",
+        "Helped 20+ juniors get started on competitive programming platforms."
+      ]
+    },
+    {
+      "role": "Organiser",
+      "organisation": "HackByte 4.0 · MLH Hackathon",
+      "period": "Apr 2026",
+      "highlights": [
+        "Helped organise a hackathon with 6,000+ registrations.",
+        "Led sponsor outreach that secured a prize pool of over ₹1 lakh."
+      ]
     }
   ]
 }

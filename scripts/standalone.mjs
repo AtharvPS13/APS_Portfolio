@@ -62,21 +62,23 @@ const css = [...stylesheetPaths]
     read(path).replace(
       /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"]+))\s*\)/g,
       (_, double, single, unquoted) =>
-        "url(" + JSON.stringify(inlineAsset((double ?? single ?? unquoted).trim(), path)) + ")",
+        "url(" +
+        JSON.stringify(
+          inlineAsset((double ?? single ?? unquoted).trim(), path),
+        ) +
+        ")",
     ),
   )
   .join("\n");
 
-const idReferences = /\s(aria-(?:activedescendant|controls|describedby|details|errormessage|flowto|labelledby|owns)|for|headers|list)="([^"]+)"/g;
+const idReferences =
+  /\s(aria-(?:activedescendant|controls|describedby|details|errormessage|flowto|labelledby|owns)|for|headers|list)="([^"]+)"/g;
 
 function linkAttributes(href, source) {
   const url = localURL(href, source.page);
   if (!url) return ' href="' + href + '"';
   if (url.pathname === "/Atharv_Sonje.pdf") {
     return ' href="#offline-resume" data-offline-resume';
-  }
-  if (url.pathname === "/downloads/") {
-    return ' href="https://atharvps13.github.io/APS_Portfolio/downloads/"';
   }
   const page = pages.find(
     (entry) =>
@@ -91,22 +93,37 @@ function linkAttributes(href, source) {
 function inlineBody(page) {
   const body = page.html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1];
   if (!body) throw Error("No page body in " + page.page);
-  return body.replace(/<[a-z][^>]*>/gi, (tag) =>
-    tag
-      .replace(/\sid="([^"]+)"/g, (_, id) => ' id="' + page.prefix + id + '"')
-      .replace(idReferences, (_, name, ids) =>
-        " " + name + '="' + ids.split(/\s+/).map((id) => page.prefix + id).join(" ") + '"',
-      )
-      .replace(/\shref="([^"]+)"/g, (_, href) => linkAttributes(href, page))
-      .replace(/\s(src|poster)="([^"]+)"/g, (_, attr, href) =>
-        " " + attr + '="' + inlineAsset(href, page.page) + '"',
-      ),
-  );
+  return body
+    .replace(/<script\b[^>]*><\/script>/gi, "")
+    .replace(/<[a-z][^>]*>/gi, (tag) =>
+      tag
+        .replace(/\sid="([^"]+)"/g, (_, id) => ' id="' + page.prefix + id + '"')
+        .replace(
+          idReferences,
+          (_, name, ids) =>
+            " " +
+            name +
+            '="' +
+            ids
+              .split(/\s+/)
+              .map((id) => page.prefix + id)
+              .join(" ") +
+            '"',
+        )
+        .replace(/\shref="([^"]+)"/g, (_, href) => linkAttributes(href, page))
+        .replace(
+          /\s(src|poster)="([^"]+)"/g,
+          (_, attr, href) =>
+            " " + attr + '="' + inlineAsset(href, page.page) + '"',
+        ),
+    );
 }
 
-const fontLicensePath = resolve(dist, "fonts/inter-OFL.txt");
+const fontLicensePath = resolve(dist, "fonts/bricolage-OFL.txt");
 const fontLicense = existsSync(fontLicensePath)
-  ? "<!-- Inter font license\n" + readFileSync(fontLicensePath, "utf8").replaceAll("-->", "-- >") + "\n-->"
+  ? "<!-- Bricolage Grotesque font license\n" +
+    readFileSync(fontLicensePath, "utf8").replaceAll("-->", "-- >") +
+    "\n-->"
   : "";
 const viewCSS = `
 #offline-portfolio, #offline-resume, [data-open-search] { display: none !important; }
@@ -141,7 +158,8 @@ const html = `<!doctype html>
     <p><a id="offline-pdf" href="${embed("Atharv_Sonje.pdf")}" download="Atharv_Sonje.pdf">Download résumé PDF</a></p>
     <p><a href="#offline-quick">Return to Quick View</a></p>
   </section>
-  <script>${glue}</script>
+  <script>${glue}
+${read("favourites.js")}</script>
 </body>
 </html>
 `;
