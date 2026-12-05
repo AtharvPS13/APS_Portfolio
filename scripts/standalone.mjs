@@ -119,9 +119,9 @@ function inlineBody(page) {
     );
 }
 
-const fontLicensePath = resolve(dist, "fonts/bricolage-OFL.txt");
+const fontLicensePath = resolve(dist, "fonts/inter-OFL.txt");
 const fontLicense = existsSync(fontLicensePath)
-  ? "<!-- Bricolage Grotesque font license\n" +
+  ? "<!-- Inter font license\n" +
     readFileSync(fontLicensePath, "utf8").replaceAll("-->", "-- >") +
     "\n-->"
   : "";

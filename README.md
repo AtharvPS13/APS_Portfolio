@@ -1,6 +1,6 @@
 # Atharv Sonje · Portfolio
 
-A static Vite portfolio using self-hosted Bricolage Grotesque and one shared content file. The home page provides navigation, project disclosures, and portfolio search. Quick View presents the same projects, skills, rankings, and contact details in a single column without JavaScript.
+A static Vite portfolio using self-hosted Inter and one shared content file. The home page provides navigation, project disclosures, and portfolio search. Quick View presents the same projects, skills, rankings, and contact details in a single column without JavaScript.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Run `npm test` to verify the content and internal links, `npm run build` for pro
 - Edit `src/content/portfolio.json` to update projects, skills, ratings, and contact information.
 - Replace `public/Atharv_Sonje.pdf` to update the résumé.
 - `scripts/content.mjs` renders shared content for the homepage and `quick/`.
-- `src/style.css` defines the visual theme. The Bricolage Grotesque license is in `public/fonts/bricolage-OFL.txt`.
+- `src/style.css` defines the visual theme. The Inter license is in `public/fonts/inter-OFL.txt`.
 - `src/main.ts` handles portfolio search and section highlighting. Project star links open the repositories on GitHub.
 
 ## Publish and download

@@ -123,13 +123,18 @@ search.addEventListener("keydown", (event) => {
 function highlightSection() {
   const links = document.querySelectorAll<HTMLAnchorElement>(".sidebar nav a");
   const id = location.hash || "#overview";
+  const context = document.querySelector(".page-context");
   for (const link of links) {
     const current =
       link.hash === id ||
       (link.hash === "#projects" &&
         portfolio.projects.some((project) => "#" + project.id === id));
-    if (current) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+    if (current) {
+      link.setAttribute("aria-current", "location");
+      if (context) context.textContent = link.textContent!.trim();
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
 
